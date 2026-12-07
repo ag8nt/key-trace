@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Key Trace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/college.css">
+</head>
+<body>
+<section class="kt" id="kt" data-theme="light">
+<div class="kt-bg" aria-hidden="true"><canvas id="drape"></canvas></div>
+<div class="wrap">
+<header><b>Key Trace</b><span>991ES key layout</span><button id="theme" class="sw" type="button" aria-label="Dark theme" aria-pressed="false">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><mask id="moon"><rect x="-4" y="-4" width="32" height="32" fill="#fff"/><circle class="bite" cx="17" cy="7" r="7.5" fill="#000"/></mask>
+<g mask="url(#moon)"><circle class="disc" cx="12" cy="12" r="4.75" fill="currentColor"/></g>
+<g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ray" x1="19.5" y1="12" x2="22" y2="12"/><line class="ray" x1="17.3" y1="17.3" x2="19.07" y2="19.07"/><line class="ray" x1="12" y1="19.5" x2="12" y2="22"/><line class="ray" x1="6.7" y1="17.3" x2="4.93" y2="19.07"/><line class="ray" x1="4.5" y1="12" x2="2" y2="12"/><line class="ray" x1="6.7" y1="6.7" x2="4.93" y2="4.93"/><line class="ray" x1="12" y1="4.5" x2="12" y2="2"/><line class="ray" x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></g></svg>
+<span class="lab" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></header>
+<h1>Ask a question. Watch the keys light up.</h1>
+<p class="lead">Type what you want to do on the calculator. It shows each key to press, in order, on a tilted model, then sums it up in one line.</p>
+<form id="f"><input id="q" type="text" autocomplete="off" aria-label="Your calculator question" placeholder="e.g. solve x y z equations, matrix determinant, switch off"><button class="go" type="submit">Show me</button></form>
+<div class="chips" id="try"><small>Try</small></div>
+<div class="chips" id="tricks"><small>5 tricks</small></div>
+<div class="chips" id="maths"><small>Maths</small></div>
+<div class="chips" id="chem"><small>Chemistry</small></div>
+<div class="work">
+<div class="left">
+<div class="stage" id="stage"><div id="flip"><div class="tilt" id="tilt"><div class="calc" id="calc" aria-hidden="true"></div></div></div></div>
+<p class="cap" id="cap" aria-live="polite"></p>
+<div class="ctrl"><button id="prev" type="button">Back</button><button id="play" class="play" type="button">Play</button><button id="next" type="button">Next</button></div>
+</div>
+<div class="right" id="ans"></div>
+</div>
+<footer>Key sequences follow the Casio fx-991ES PLUS manual. This is a study aid, not a Casio product. Where a menu number is not certain, the answer says so: match it to the list on your own screen.</footer>
+</div>
+</section>
+<div class="vdit-end"><section class="vdit-hero" aria-label="Institute">
+  <svg class="vdit-rings" viewBox="0 0 600 600" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+    <circle cx="300" cy="300" r="290"/><circle cx="300" cy="300" r="230"/>
+    <circle cx="300" cy="300" r="170"/><circle cx="300" cy="300" r="110"/>
+  </svg>
+
+  <div class="vdit-inner">
+    <a class="vdit-seal" href="https://klsvdit.edu.in/" target="_blank" rel="noopener noreferrer" aria-label="KLS Vishwanathrao Deshpande Institute of Technology website (opens in a new tab)"></a>
+
+    <div class="vdit-copy">
+      <p class="vdit-society">Karnatak Law Society’s</p>
+      <h2>KLS Vishwanathrao Deshpande <span class="vdit-line2">Institute of Technology</span></h2>
+      <div class="vdit-rule"></div>
+      <p class="vdit-tagline">Transforming Through Technology</p>
+      <p class="vdit-facts">Serving students in Haliyal, Karnataka since 2004. Accredited by NAAC with Grade A.</p>
+    </div>
+
+    <svg class="vdit-badge" viewBox="0 0 200 210" role="img" aria-label="Accredited by NAAC with Grade A">
+      <defs>
+        <linearGradient id="vditGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3d98c"/><stop offset=".55" stop-color="#d9a73e"/><stop offset="1" stop-color="#b57d1c"/>
+        </linearGradient>
+        <path id="vditArc" d="M 42 100 A 58 58 0 0 1 158 100"/>
+      </defs>
+      <circle cx="100" cy="100" r="93" fill="none" stroke="#f0d79a" stroke-width="9" stroke-dasharray="5 4"/>
+      <circle cx="100" cy="100" r="85" fill="url(#vditGold)"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
+      <text font-family="Figtree,system-ui,sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#4a0f1a">
+        <textPath href="#vditArc" startOffset="50%" text-anchor="middle">ACCREDITED WITH GRADE</textPath>
+      </text>
+      <text x="100" y="131" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="68" font-weight="600" fill="#4a0f1a">A</text>
+      <polygon points="38,156 20,172 38,188" fill="#3b0b15"/>
+      <polygon points="162,156 180,172 162,188" fill="#3b0b15"/>
+      <rect x="38" y="156" width="124" height="32" fill="#6e1423"/>
+      <text x="100" y="179" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-size="19" font-weight="600" letter-spacing="4" fill="#fff">NAAC</text>
+    </svg>
+  </div>
+</section>
+
+<a class="vdit-bar" href="https://klsvdit.edu.in/" target="_blank" rel="noopener noreferrer" aria-label="KLS Vishwanathrao Deshpande Institute of Technology website (opens in a new tab)">
+  <div class="vdit-mark vdit-logo" role="img" aria-label="KLS VDIT emblem"></div>
+  <div class="vdit-bar-text">
+    <strong>KLS Vishwanathrao Deshpande Institute of Technology</strong>
+    <span>Transforming Through Technology</span>
+  </div>
+  <span class="vdit-pill">NAAC Grade A</span>
+</a>
+
+<section class="vdit-credits" aria-labelledby="vdit-credits-title">
+  <div class="vdit-credits-inner">
+    <div class="vdit-credits-head">
+      <div class="vdit-mark vdit-logo" role="img" aria-label="KLS VDIT emblem"></div>
+      <h2 id="vdit-credits-title">This project was developed by</h2>
+      <p>The team at <a href="https://klsvdit.edu.in/" target="_blank" rel="noopener noreferrer">KLS Vishwanathrao Deshpande Institute of Technology, Haliyal</a>.</p>
+    </div>
+
+    <div class="vdit-people">
+      <div class="vdit-mentor">
+        <p class="vdit-label">Mentor</p>
+        <p class="vdit-mname">Mrs. Nancy P.</p>
+        <p class="vdit-mrole">Assistant Professor, Department of Computer Science and Engineering</p>
+      </div>
+
+      <table class="vdit-team" aria-label="Project team">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Branch</th><th scope="col">Code</th></tr>
+      </thead>
+      <tbody>
+        <tr class="vdit-lead"><td class="n">Amit R Haldukar</td><td class="b">AIML</td><td class="c">D60</td></tr>
+        <tr><td class="n">Shreya Pawar</td><td class="b">CSE</td><td class="c">F20</td></tr>
+        <tr><td class="n">Yadunadan</td><td class="b">EEE</td><td class="c"></td></tr>
+        <tr><td class="n">Prasad Pangi</td><td class="b">ECE</td><td class="c">B38</td></tr>
+        <tr><td class="n">Megha Parishwadmath</td><td class="b">EEE</td><td class="c">C34</td></tr>
+        <tr><td class="n">Bibi Safiya</td><td class="b">Mech</td><td class="c">G35</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section></div>
+
+<script src="js/keys.js"></script>
+<script src="js/helpers.js"></script>
+<script src="recipes/basics.js"></script>
+<script src="recipes/logs-memory-equations.js"></script>
+<script src="recipes/matrix-stats-base.js"></script>
+<script src="recipes/tricks-and-arithmetic.js"></script>
+<script src="recipes/engineering-maths.js"></script>
+<script src="recipes/chemistry.js"></script>
+<script src="recipes/my-recipes.js"></script>
+<script src="js/search.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/college.js"></script>
+<script src="js/drape.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>
