@@ -7,20 +7,20 @@ arm(hero,[['.vdit-seal','pop'],['.vdit-society'],['.vdit-hero h2'],['.vdit-rule'
 arm(bar,[['.vdit-mark','pop'],['.vdit-bar-text'],['.vdit-pill']]);
 let k=0;arm(cred,[['.vdit-credits-head .vdit-mark','pop'],['.vdit-credits h2'],['.vdit-credits-head p']]);
 $$('.vdit-team thead th,.vdit-team tbody tr',cred).forEach(el=>{k++;(el.tagName==='TR'?$$('td',el):[el]).forEach(c=>{c.dataset.r='';c.style.setProperty('--i',2+k)})});
-const btn=end.querySelector('#vdit-toggle'),panel=end.querySelector('#vdit-panel');
-if(btn&&panel){
- let shown=false;
- btn.addEventListener('click',()=>{
-  const open=btn.getAttribute('aria-expanded')!=='true';
-  btn.setAttribute('aria-expanded',open);panel.classList.toggle('open',open);panel.toggleAttribute('inert',!open);
-  // first open: the three parts reveal one after another
-  if(open&&!shown){shown=true;[hero,bar,cred].forEach((s,i)=>s&&setTimeout(()=>s.classList.add('in'),i*140))}
- });
- // the pill leans a few pixels toward the pointer (mouse only, skipped for reduced motion)
- if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width/2),dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
-   btn.style.setProperty('--mx',Math.max(-1,Math.min(1,dx))*5+'px');btn.style.setProperty('--my',Math.max(-1,Math.min(1,dy))*3+'px')});
-  btn.addEventListener('pointerleave',()=>{btn.style.setProperty('--mx','0px');btn.style.setProperty('--my','0px')});
- }
-}
+const secs=[hero,bar,cred].filter(Boolean);
+if(!('IntersectionObserver' in window)){secs.forEach(s=>s.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+secs.forEach(s=>io.observe(s));
+// golden glow: one name at a time, in turn
+const rows=$$('.vdit-team tbody tr'),slow=matchMedia('(prefers-reduced-motion:reduce)').matches,PERIOD=slow?4000:2400;
+rows.forEach((r,i)=>r.style.setProperty('--f',22+(rows.length>1?i/(rows.length-1)*14:0)));
+let gi=-1,t=0,seen=false,held=false;
+const set=i=>rows.forEach((r,j)=>r.classList.toggle('glow',j===i));
+const tick=()=>{gi=(gi+1)%rows.length;set(gi)};
+const run=()=>{if(t||held||!seen||document.hidden)return;tick();t=setInterval(tick,PERIOD)};
+const halt=()=>{clearInterval(t);t=0};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!seen){seen=true;setTimeout(run,900)}else if(v)run();else{seen=v&&seen;halt()}},{threshold:.3}).observe(cred);
+document.addEventListener('visibilitychange',()=>document.hidden?halt():run());
+if(matchMedia('(hover:hover)').matches){rows.forEach((r,i)=>r.addEventListener('mouseenter',()=>{held=true;halt();gi=i;set(i)}));
+ cred.querySelector('.vdit-team').addEventListener('mouseleave',()=>{held=false;run()})}
 })();
